@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>María Turmo Peña · Psicología</title>
+  <meta name="description" content="María Turmo Peña, graduada en Psicología por la UNED y estudiante del Máster en Psicología General Sanitaria. Experiencia, formación y contacto.">
+
+  <!-- Indexación en buscadores. Si la clienta prefiere que la web NO aparezca
+       en Google, cambiar "index, follow" por "noindex, nofollow". -->
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph (vista previa al compartir el enlace) -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="María Turmo Peña · Psicología">
+  <meta property="og:description" content="Psicóloga sanitaria">
+  <meta property="profile:first_name" content="María">
+  <meta property="profile:last_name" content="Turmo Peña">
+  <!-- TODO: cuando la web tenga su URL definitiva, añadir (Open Graph exige URL absoluta):
+       <meta property="og:url" content="https://USUARIO.github.io/REPO/">
+       <meta property="og:image" content="https://USUARIO.github.io/REPO/assets/img/maria.jpg"> -->
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@400;500&display=swap">
+
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <!-- 1. Aplica el tema guardado (o el del sistema) antes de pintar, sin parpadeo.
+       2. Activa las animaciones al hacer scroll. Si main.js no llegara a cargar,
+          se desactivan a los 3 s para que el contenido nunca quede oculto. -->
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem("theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+    document.documentElement.classList.add("js");
+    setTimeout(function () {
+      if (!window.revealReady) document.documentElement.classList.remove("js");
+    }, 3000);
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <nav class="site-nav" aria-label="Secciones">
+    <div class="site-nav-inner">
+      <a class="site-nav-home" href="#inicio" aria-label="Inicio">
+        <!-- Ψ (psi), símbolo de la psicología -->
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M16 4.5v23M13 4.5h6M12 27.5h8"/>
+          <path d="M7 8v4.5a9 9 0 0 0 18 0V8M5.5 8h3M23.5 8h3"/>
+        </svg>
+      </a>
+      <ul class="site-nav-list">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#formacion">Formación</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#competencias">Competencias</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Cambiar a tema oscuro" hidden>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="intro" id="inicio">
+    <div class="container container--wide intro-inner">
+      <div class="intro-text">
+        <h1>
+          <span class="intro-line intro-first"><span>María</span></span>
+          <span class="intro-line intro-last"><span>Turmo Peña</span></span>
+        </h1>
+        <!-- AVISO: "Psicóloga sanitaria" se usa por decisión de la clienta (oct. 2026) aunque el
+             Máster en Psicología General Sanitaria está en curso. La profesión sanitaria está
+             regulada (Ley 33/2011) y solo puede anunciarse con el máster terminado y colegiación.
+             Alternativa sin riesgo: "Graduada en Psicología · Máster en Psicología General Sanitaria (en curso)".
+             TODO: cuando obtenga la habilitación, añadir aquí el número de colegiada, p. ej.:
+             <p class="intro-license">Colegiada n.º XXXX · Colegio Oficial de la Psicología de ...</p> -->
+        <p class="intro-degree">Psicóloga sanitaria</p>
+        <div class="intro-actions">
+          <a class="button button--solid" href="#contacto">Contactar</a>
+          <!-- CV: subir el PDF a assets/cv/cv-maria-turmo-pena.pdf (mismo nombre).
+               Si no existe, este botón se oculta solo en la web publicada. -->
+          <a class="button" href="assets/cv/cv-maria-turmo-pena.pdf" download data-cv>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+              <path d="M8 2v9M4.5 7.5 8 11l3.5-3.5M3 14h10"/>
+            </svg>
+            Descargar CV
+          </a>
+        </div>
+      </div>
+
+      <div class="portrait-wrap">
+        <div class="portrait">
+          <span class="portrait-initials" aria-hidden="true">MT</span>
+          <!-- Foto: assets/img/maria.jpg (vertical, proporción 3:4 o 4:5).
+               Si el archivo no existe, se muestran las iniciales. -->
+          <img src="assets/img/maria.jpg" alt="Retrato de María Turmo Peña"
+               width="1085" height="1450" onerror="this.remove()">
+        </div>
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <path id="badge-circle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/>
+            </defs>
+            <text><textPath href="#badge-circle" textLength="280" lengthAdjust="spacing">MARÍA TURMO PEÑA · PSICOLOGÍA ·</textPath></text>
+          </svg>
+          <span>MT</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="section" id="sobre-mi" aria-labelledby="sobre-mi-titulo">
+      <div class="container section-inner">
+        <h2 id="sobre-mi-titulo" class="reveal">Sobre mí</h2>
+        <div class="section-body prose">
+          <p class="lead reveal">Me mueve la vocación de ayudar a los demás y las ganas de aprender sobre todo lo que engloba la mente humana.</p>
+          <p class="reveal">Soy graduada en Psicología por la UNED y actualmente curso el Máster en Psicología General Sanitaria. Cuento con experiencia práctica en evaluación, intervención y seguimiento de casos clínicos, con especial interés en una atención psicológica individualizada y basada en la evidencia.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--band" id="experiencia" aria-labelledby="experiencia-titulo">
+      <div class="container section-inner">
+        <h2 id="experiencia-titulo" class="reveal">Experiencia</h2>
+        <ol class="section-body entries entries--timeline draw">
+          <li class="entry entry--current reveal">
+            <p class="entry-date">
+              <span class="entry-period"><time datetime="2026-09-17">Septiembre 2026</time> — actualidad</span>
+              <span class="entry-period"><time datetime="2025-02">Febrero</time> — <time datetime="2025-03">marzo 2025</time></span>
+            </p>
+            <div class="entry-body">
+              <h3>Psicóloga en prácticas</h3>
+              <p class="entry-place">Espacio Develop · Centro de psicología</p>
+              <ul class="entry-tasks">
+                <li>Evaluación e intervención psicológica con población infantil, adolescente y adulta desde un enfoque cognitivo-conductual.</li>
+                <li>Aplicación, corrección e interpretación de pruebas psicológicas.</li>
+                <li>Análisis y abordaje de casos clínicos bajo supervisión.</li>
+                <li>Trabajo en equipo con profesionales del centro.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <p class="entry-date"><time datetime="2026">Verano 2026</time></p>
+            <div class="entry-body">
+              <h3>Monitora de Ocio y Tiempo Libre</h3>
+              <p class="entry-place">Daydas · Campus de verano San Lamberto</p>
+              <ul class="entry-tasks">
+                <li>Acompañamiento de menores y fomento de la convivencia, el ocio, la participación y las habilidades sociales.</li>
+                <li>Trabajo en equipo y atención a las necesidades individuales de los niños.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <p class="entry-date"><time datetime="2026-03-23">Marzo</time> — <time datetime="2026-06-30">junio 2026</time></p>
+            <div class="entry-body">
+              <h3>Psicóloga en prácticas</h3>
+              <p class="entry-place">Unidad de Ansiedad, Trauma y Apego · Universidad Católica de Valencia (UCV)</p>
+              <ul class="entry-tasks">
+                <li>Evaluación e intervención psicológica con pacientes asignados, bajo supervisión.</li>
+                <li>Abordaje de casos clínicos de diversa gravedad desde un enfoque sistémico-integrador.</li>
+                <li>Observación y análisis de sesiones clínicas mediante cámara de Gesell.</li>
+                <li>Trabajo en equipo y supervisión de casos clínicos.</li>
+              </ul>
+            </div>
+          </li>
+          <li class="entry reveal">
+            <p class="entry-date"><time datetime="2023">2023</time> — <time datetime="2024">2024</time></p>
+            <div class="entry-body">
+              <h3>Voluntariado en el proyecto Infancia Hospitalizada</h3>
+              <p class="entry-place">Cruz Roja · Hospital Clínico Universitario Lozano Blesa, Zaragoza</p>
+              <p>Área de psiquiatría infantil. Refuerzo escolar y ciberaula.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="formacion" aria-labelledby="formacion-titulo">
+      <div class="container section-inner">
+        <h2 id="formacion-titulo" class="reveal">Formación académica</h2>
+        <ol class="section-body cards cards--two" data-stagger>
+          <li class="card reveal">
+            <p class="card-kicker"><time datetime="2025">2025</time> — actualidad</p>
+            <h3>Máster en Psicología General Sanitaria</h3>
+            <p class="card-place">Universidad Católica de Valencia</p>
+            <p class="card-foot"><span class="tag">En curso</span></p>
+          </li>
+          <li class="card reveal">
+            <p class="card-kicker"><time datetime="2021">2021</time> — <time datetime="2025">2025</time></p>
+            <h3>Grado en Psicología</h3>
+            <p class="card-place">Universidad Nacional de Educación a Distancia (UNED)</p>
+            <p class="card-text">Estudios ampliados en Arke, centro especializado en enseñanza en psicología.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section--band" id="cursos" aria-labelledby="cursos-titulo">
+      <div class="container section-inner">
+        <h2 id="cursos-titulo" class="reveal">Formación complementaria</h2>
+        <ol class="section-body cards cards--grid" data-stagger>
+          <li class="card card--course reveal">
+            <p class="card-year"><time datetime="2026">2026</time></p>
+            <h3>Monitora de Ocio y Tiempo Libre</h3>
+            <p class="card-place">Daydas</p>
+          </li>
+          <li class="card card--course reveal">
+            <p class="card-year"><time datetime="2025">2025</time></p>
+            <h3>Curso en Trastornos de Ansiedad</h3>
+            <p class="card-place">AEPSIS</p>
+          </li>
+          <li class="card card--course reveal">
+            <p class="card-year"><time datetime="2025">2025</time></p>
+            <h3>La entrevista y primeras tomas de contacto con el paciente</h3>
+            <p class="card-place">Arke Formación</p>
+          </li>
+          <li class="card card--course reveal">
+            <p class="card-year"><time datetime="2024">2024</time></p>
+            <h3>Curso de Tratamiento de la Anorexia Nerviosa</h3>
+            <p class="card-place">AEPSIS</p>
+          </li>
+          <li class="card card--course reveal">
+            <p class="card-year"><time datetime="2024">2024</time></p>
+            <h3>Herramientas en Intervención Psicológica</h3>
+            <p class="card-place">Arke Formación</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="competencias" aria-labelledby="competencias-titulo">
+      <div class="container section-inner">
+        <h2 id="competencias-titulo" class="reveal">Competencias e idiomas</h2>
+        <div class="section-body">
+          <h3 class="subhead reveal">Competencias</h3>
+          <ul class="skills-grid" data-stagger>
+            <li class="reveal">Capacidad de escucha</li>
+            <li class="reveal">Asertividad</li>
+            <li class="reveal">Resolución de problemas</li>
+            <li class="reveal">Buena comunicación</li>
+            <li class="reveal">Responsabilidad</li>
+            <li class="reveal">Adaptabilidad</li>
+            <li class="reveal">Capacidad de aprendizaje</li>
+            <li class="reveal">Trabajo en equipo</li>
+          </ul>
+
+          <h3 class="subhead reveal">Idiomas y otros datos</h3>
+          <dl class="mini-cards" data-stagger>
+            <div class="mini-card reveal">
+              <dt>Castellano</dt>
+              <dd>Nativo</dd>
+            </div>
+            <div class="mini-card reveal">
+              <dt>Inglés</dt>
+              <dd>Nivel medio</dd>
+            </div>
+            <div class="mini-card reveal">
+              <dt>Carnet de conducir</dt>
+              <dd>Tipo B</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="contacto" aria-labelledby="contacto-titulo">
+      <div class="container section-inner">
+        <h2 id="contacto-titulo" class="reveal">Contacto</h2>
+        <div class="section-body">
+          <p class="contact-lead reveal"><a href="mailto:mariaturmo02@gmail.com">mariaturmo02@gmail.com</a></p>
+          <ul class="contact-cards" data-stagger>
+            <li class="contact-card reveal">
+              <a href="tel:+34722361613">
+                <span class="contact-label">Teléfono</span>
+                <span class="contact-value">722 361 613</span>
+              </a>
+            </li>
+            <li class="contact-card reveal">
+              <a href="https://www.linkedin.com/in/mariaturmope%C3%B1a/" target="_blank" rel="noopener noreferrer">
+                <span class="contact-label">LinkedIn<span class="visually-hidden"> (se abre en una pestaña nueva)</span></span>
+                <span class="contact-value">mariaturmopeña</span>
+              </a>
+            </li>
+            <li class="contact-card reveal" data-cv-item>
+              <a href="assets/cv/cv-maria-turmo-pena.pdf" download data-cv>
+                <span class="contact-label">Currículum</span>
+                <span class="contact-value">Descargar PDF</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container container--wide">
+      <p>María Turmo Peña · <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

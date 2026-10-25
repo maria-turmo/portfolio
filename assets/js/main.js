@@ -71,7 +71,8 @@
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
 
-    document.querySelectorAll("main section[id]").forEach(function (section) {
+    // La cabecera también se observa: al volver arriba no queda ningún enlace marcado.
+    document.querySelectorAll("#inicio, main section[id]").forEach(function (section) {
       sectionObserver.observe(section);
     });
   }

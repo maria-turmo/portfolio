@@ -85,6 +85,12 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
+  /* Sin barra de scroll visible: la línea de progreso bajo la navegación hace de indicador */
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -364,16 +370,79 @@ button {
    La foto, en forma de arco, se apoya sobre la línea inferior de la banda.
    ========================================================================== */
 
+/* Ocupa toda la pantalla bajo la navegación: "Sobre mí" no asoma hasta hacer scroll */
 .intro {
-  padding-top: clamp(3rem, 1.5rem + 6vw, 6.5rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--nav-height));
+  padding: clamp(3rem, 1.5rem + 6vw, 6.5rem) 0 clamp(5rem, 3rem + 5vw, 7rem);
   background: var(--surface);
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
 
+@supports (min-height: 100svh) {
+  .intro {
+    min-height: calc(100svh - var(--nav-height));
+  }
+}
+
 .intro-inner {
+  flex: 1;
   display: grid;
+  grid-template-rows: 1fr auto;
   gap: 3rem;
+}
+
+.intro-text {
+  align-self: center;
+}
+
+/* Indicador de scroll: texto vertical y una línea por la que baja un trazo */
+/* Solo en escritorio: en móvil la cabecera ya es más alta que la pantalla y el indicador
+   quedaría fuera de la vista inicial. Centrado abajo, en el hueco entre texto y foto. */
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translateX(-50%);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: none;
+  animation: fade-in 1.2s ease 1.6s both;
+}
+
+.scroll-cue:hover {
+  color: var(--text);
+}
+
+.scroll-cue-text {
+  writing-mode: vertical-rl;
+}
+
+.scroll-cue-line {
+  position: relative;
+  width: 1px;
+  height: 3.5rem;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.scroll-cue-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40%;
+  background: var(--accent);
+  animation: cue-drop 2.2s var(--ease) 2s infinite;
 }
 
 .intro h1 {
@@ -446,8 +515,22 @@ button {
 
 .portrait-wrap {
   position: relative;
+  isolation: isolate;
   justify-self: end;
-  width: min(78%, 20rem);
+  width: min(74%, 19rem);
+  margin-right: 1rem; /* espacio para el marco desplazado */
+}
+
+/* Marco fino desplazado tras la foto: completa el arco y le da peso */
+.portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--accent-soft);
+  border-radius: 999px 999px 0 0;
+  transform: translate(1rem, 1rem);
+  animation: frame-in 1.4s var(--ease) 1s both;
 }
 
 .portrait {
@@ -498,7 +581,7 @@ button {
   position: absolute;
   z-index: 1;
   left: -2.75rem;
-  bottom: 2.5rem;
+  top: 2.5rem; /* en móvil arriba, para no chocar con el indicador de scroll */
   display: grid;
   place-items: center;
   width: 6.5rem;
@@ -532,21 +615,23 @@ button {
 
 @media (min-width: 56em) {
   .intro-inner {
-    grid-template-columns: minmax(0, 1fr) clamp(19rem, 10rem + 16vw, 25rem);
+    grid-template-columns: minmax(0, 1fr) clamp(19rem, 10rem + 16vw, 27rem);
+    grid-template-rows: 1fr;
     align-items: center;
     gap: clamp(3rem, 1rem + 4vw, 5rem);
   }
 
-  .intro-text {
-    padding-bottom: clamp(3rem, 1.5rem + 4vw, 6rem);
+  .portrait-wrap {
+    align-self: center;
+    width: calc(100% - 1rem);
   }
 
-  .portrait-wrap {
-    align-self: end;
-    width: 100%;
+  .scroll-cue {
+    display: flex;
   }
 
   .badge {
+    top: auto;
     left: -4rem;
     bottom: 4rem;
     width: 8rem;
@@ -1201,6 +1286,16 @@ button {
   to { transform: rotate(360deg); }
 }
 
+@keyframes frame-in {
+  from { opacity: 0; transform: translate(0, 0); }
+  to   { opacity: 1; transform: translate(1rem, 1rem); }
+}
+
+@keyframes cue-drop {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(250%); }
+}
+
 /* Movimiento reducido
    ========================================================================== */
 
@@ -1272,6 +1367,7 @@ button {
   [data-cv-item],
   .lead::before,
   .portrait::after,
+  .portrait-wrap::before,
   .entries--timeline::before,
   .entry::before,
   .card::after,
@@ -1291,8 +1387,13 @@ button {
   }
 
   .intro {
+    min-height: 0;
     padding: 0 0 10pt;
     border-bottom: 0;
+  }
+
+  .scroll-cue {
+    display: none;
   }
 
   .intro-inner {

@@ -74,14 +74,14 @@
        ------------------------------------------------------------------ */
 
     .side {
-      padding: 11.5mm 8mm 10mm 9mm;
+      padding: 10mm 8mm 9mm 9mm;
       background: var(--surface);
       border-right: 1px solid var(--line);
     }
 
     .portrait {
       position: relative;
-      width: 40mm;
+      width: 36mm;
       aspect-ratio: 4 / 5;
       overflow: hidden;
       border-radius: 999px 999px 0 0;
@@ -107,7 +107,7 @@
     }
 
     .side-block {
-      margin-top: 8mm;
+      margin-top: 6.5mm;
     }
 
     .side h2 {
@@ -215,7 +215,7 @@
     }
 
     .section {
-      margin-top: 4.4mm;
+      margin-top: 7mm;
     }
 
     .main h2 {
@@ -252,7 +252,7 @@
     }
 
     .entry + .entry {
-      margin-top: 2.3mm;
+      margin-top: 3.4mm;
     }
 
     .entry::before {
@@ -322,42 +322,25 @@
       margin-top: 1.2mm;
     }
 
-    /* Cursos: lista compacta alineada con la columna de fechas */
+    /* Cursos (columna lateral): título y, debajo, centro · año */
     .courses {
       padding: 0;
       list-style: none;
     }
 
-    .courses li {
-      display: grid;
-      grid-template-columns: var(--date-col) 1fr;
-      column-gap: 6.5mm;
-      align-items: baseline;
-      padding: 0.9mm 0;
-      border-top: 1px solid var(--line);
-      break-inside: avoid;
-    }
-
-    .courses li:last-child {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .course-year {
-      font-size: 7.8pt;
-      color: var(--muted);
+    .courses li + li {
+      margin-top: 1.3mm;
     }
 
     .course-title {
       font-family: var(--serif);
-      font-size: 10.8pt;
+      font-size: 10.4pt;
       font-weight: 500;
-      line-height: 1.2;
+      line-height: 1.15;
     }
 
-    .course-org {
-      font-family: var(--sans);
-      font-size: 8pt;
-      font-weight: 400;
+    .course-meta {
+      font-size: 7.6pt;
       color: var(--muted);
     }
   </style>
@@ -399,18 +382,38 @@
       </section>
 
       <section class="side-block">
-        <h2>Idiomas</h2>
-        <dl class="langs">
-          <div><dt>Castellano</dt><dd>Nativo</dd></div>
-          <div><dt>Inglés</dt><dd>Nivel medio</dd></div>
-        </dl>
+        <h2>Formación complementaria</h2>
+        <ul class="courses">
+          <li>
+            <h3 class="course-title">Monitora de Ocio y Tiempo Libre</h3>
+            <p class="course-meta">Daydas · 2026</p>
+          </li>
+          <li>
+            <h3 class="course-title">Curso en Trastornos de Ansiedad</h3>
+            <p class="course-meta">AEPSIS · 2025</p>
+          </li>
+          <li>
+            <h3 class="course-title">La entrevista y primeras tomas de contacto con el paciente</h3>
+            <p class="course-meta">Arke Formación · 2025</p>
+          </li>
+          <li>
+            <h3 class="course-title">Curso de Tratamiento de la Anorexia Nerviosa</h3>
+            <p class="course-meta">AEPSIS · 2024</p>
+          </li>
+          <li>
+            <h3 class="course-title">Herramientas en Intervención Psicológica</h3>
+            <p class="course-meta">Arke Formación · 2024</p>
+          </li>
+        </ul>
       </section>
 
       <section class="side-block">
-        <h2>Otros datos</h2>
-        <ul class="plain-list">
-          <li>Carnet de conducir tipo B</li>
-        </ul>
+        <h2>Idiomas y otros datos</h2>
+        <dl class="langs">
+          <div><dt>Castellano</dt><dd>Nativo</dd></div>
+          <div><dt>Inglés</dt><dd>Nivel medio</dd></div>
+          <div><dt>Carnet de conducir</dt><dd>Tipo B</dd></div>
+        </dl>
       </section>
     </aside>
 
@@ -429,10 +432,7 @@
         <h2>Experiencia</h2>
         <ol class="entries">
           <li class="entry">
-            <p class="entry-date">
-              <span>Sept. – nov. 2026</span>
-              <span>Feb. – mar. 2025</span>
-            </p>
+            <p class="entry-date"><span>Sept. – nov. 2026</span></p>
             <div>
               <h3>Psicóloga en prácticas</h3>
               <p class="entry-place">Espacio Develop · Centro de psicología</p>
@@ -445,7 +445,7 @@
             </div>
           </li>
           <li class="entry">
-            <p class="entry-date"><span>23 mar. – 30 jun. 2026</span></p>
+            <p class="entry-date"><span>Mar. – jun. 2026</span></p>
             <div>
               <h3>Psicóloga en prácticas</h3>
               <p class="entry-place">Unidad de Ansiedad, Trauma y Apego · Universidad Católica de Valencia (UCV)</p>
@@ -462,10 +462,15 @@
             <div>
               <h3>Monitora de Ocio y Tiempo Libre</h3>
               <p class="entry-place">Daydas · Campus de verano San Lamberto</p>
-              <ul class="tasks">
-                <li>Acompañamiento de menores y fomento de la convivencia, el ocio, la participación y las habilidades sociales.</li>
-                <li>Trabajo en equipo y atención a las necesidades individuales de los niños.</li>
-              </ul>
+              <p class="entry-note">Acompañamiento de menores, fomento de la convivencia y las habilidades sociales, y atención a sus necesidades individuales.</p>
+            </div>
+          </li>
+          <li class="entry">
+            <p class="entry-date"><span>Feb. – mar. 2025</span></p>
+            <div>
+              <h3>Psicóloga en prácticas</h3>
+              <p class="entry-place">Espacio Develop · Centro de psicología</p>
+              <p class="entry-note">Primer periodo de prácticas en el centro, con las mismas funciones.</p>
             </div>
           </li>
           <li class="entry">
@@ -501,31 +506,6 @@
         </ol>
       </section>
 
-      <section class="section">
-        <h2>Formación complementaria</h2>
-        <ul class="courses">
-          <li>
-            <span class="course-year">2026</span>
-            <h3 class="course-title">Monitora de Ocio y Tiempo Libre <span class="course-org">· Daydas</span></h3>
-          </li>
-          <li>
-            <span class="course-year">2025</span>
-            <h3 class="course-title">Curso en Trastornos de Ansiedad <span class="course-org">· AEPSIS</span></h3>
-          </li>
-          <li>
-            <span class="course-year">2025</span>
-            <h3 class="course-title">La entrevista y primeras tomas de contacto con el paciente <span class="course-org">· Arke Formación</span></h3>
-          </li>
-          <li>
-            <span class="course-year">2024</span>
-            <h3 class="course-title">Curso de Tratamiento de la Anorexia Nerviosa <span class="course-org">· AEPSIS</span></h3>
-          </li>
-          <li>
-            <span class="course-year">2024</span>
-            <h3 class="course-title">Herramientas en Intervención Psicológica <span class="course-org">· Arke Formación</span></h3>
-          </li>
-        </ul>
-      </section>
     </main>
 
   </article>

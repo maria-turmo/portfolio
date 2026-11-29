@@ -511,60 +511,19 @@ button {
   }
 }
 
-/* Halo cálido muy suave detrás de la foto (abajo en móvil, a la derecha en escritorio) */
+/* Degradado tonal casi imperceptible: el fondo se aclara hacia la foto */
 .intro::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: radial-gradient(ellipse 60% 45% at 75% 78%, color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 70%);
+  background: linear-gradient(180deg, transparent 35%, color-mix(in srgb, var(--bg) 55%, transparent));
   pointer-events: none;
-}
-
-/* Rombos dispersos */
-.intro-deco span {
-  position: absolute;
-  z-index: -1;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--accent-soft);
-  opacity: 0.55;
-  transform: rotate(45deg);
-  animation: float 9s ease-in-out infinite, fade-in 1.5s ease 1.4s both;
-  pointer-events: none;
-}
-
-.intro-deco span:nth-child(1) { top: 5%; left: 6%; }
-.intro-deco span:nth-child(2) { top: 7%;  left: 52%; width: 5px; height: 5px; animation-delay: -3s, 1.5s; }
-.intro-deco span:nth-child(3) { top: 46%; left: 58%; width: 9px; height: 9px; animation-delay: -5s, 1.6s; }
-.intro-deco span:nth-child(4) { bottom: 9%; left: 4%; width: 5px; height: 5px; animation-delay: -2s, 1.7s; }
-.intro-deco span:nth-child(5) { top: 16%; right: 5%; animation-delay: -7s, 1.8s; }
-
-/* Arcos concéntricos alrededor de la foto */
-.portrait-arcs,
-.portrait-arcs::before {
-  position: absolute;
-  z-index: -2;
-  border: 1px solid var(--line);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  pointer-events: none;
-}
-
-.portrait-arcs {
-  inset: -2.25rem -2.25rem 0;
-  animation: fade-in 1.6s ease 1.2s both;
-}
-
-.portrait-arcs::before {
-  content: "";
-  inset: -2.25rem -2.25rem 0;
-  opacity: 0.6;
 }
 
 @media (min-width: 56em) {
   .intro::before {
-    background: radial-gradient(ellipse 38% 60% at 80% 50%, color-mix(in srgb, var(--accent-soft) 16%, transparent), transparent 70%);
+    background: linear-gradient(90deg, transparent 45%, color-mix(in srgb, var(--bg) 55%, transparent));
   }
 }
 
@@ -1699,11 +1658,6 @@ button {
   to   { opacity: 1; transform: translate(1rem, 1rem); }
 }
 
-@keyframes float {
-  0%, 100% { translate: 0 0; }
-  50%      { translate: 0 -10px; }
-}
-
 @keyframes cue-drop {
   from { transform: translateY(-100%); }
   to   { transform: translateY(250%); }
@@ -1775,8 +1729,6 @@ button {
   .site-nav,
   .skip-link,
   .intro::before,
-  .intro-deco,
-  .portrait-arcs,
   .intro-summary,
   .intro-actions,
   .badge,

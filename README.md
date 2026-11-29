@@ -5,7 +5,7 @@ Web estática de una sola página (HTML, CSS y JavaScript sin dependencias). No 
 ```
 index.html              contenido de la página
 assets/css/styles.css   estilos (colores en las variables de :root)
-assets/js/main.js       animaciones, menú activo, cambio de tema, CV y año del pie
+assets/js/main.js       animaciones, menú activo y menú móvil, cambio de tema, CV y año del pie
 assets/img/             foto, favicon e imagen para compartir (og-image.jpg)
 assets/cv/              currículum en PDF y su fuente HTML
 assets/brand/           fuentes de la imagen para compartir y banner de LinkedIn

@@ -113,6 +113,39 @@
     });
   }
 
+  // Menú móvil a pantalla completa: se abre con el botón y se cierra al elegir
+  // una sección, con Escape o al pasar a escritorio.
+  var menuToggle = document.querySelector(".menu-toggle");
+  var siteNav = document.querySelector(".site-nav");
+  if (menuToggle && siteNav) {
+    var desktop = window.matchMedia("(min-width: 48em)");
+    var setMenu = function (open) {
+      siteNav.classList.toggle("is-open", open);
+      root.classList.toggle("menu-open", open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    };
+    menuToggle.hidden = false;
+    navLinks.forEach(function (link, index) {
+      link.parentNode.style.setProperty("--i", index);
+      link.addEventListener("click", function () {
+        setMenu(false);
+      });
+    });
+    menuToggle.addEventListener("click", function () {
+      setMenu(!siteNav.classList.contains("is-open"));
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && siteNav.classList.contains("is-open")) {
+        setMenu(false);
+        menuToggle.focus();
+      }
+    });
+    desktop.addEventListener("change", function (event) {
+      if (event.matches) setMenu(false);
+    });
+  }
+
   // Botones del CV: si el PDF aún no se ha subido, se ocultan (solo en la web publicada).
   var cvLinks = document.querySelectorAll("[data-cv]");
   if (cvLinks.length && location.protocol.indexOf("http") === 0 && window.fetch) {

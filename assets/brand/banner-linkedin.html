@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Banner LinkedIn · María Turmo Peña</title>
+  <!-- Fuente de assets/brand/banner-linkedin.jpg (1584 × 396), la imagen de fondo del perfil
+       de LinkedIn. Mantiene el Ψ gigante del banner original; el texto va a la derecha porque
+       la foto de perfil tapa la zona inferior izquierda. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+  <!-- Cormorant no incluye letras griegas: el Ψ se dibuja con EB Garamond (solo ese glifo) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&text=%CE%A8&display=block">
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --psi: #F1E7DA;
+      --line: #D8CDBB;
+      --accent: #75654F;
+      --text: #2E2A26;
+      --muted: #6B6258;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 1584px;
+      height: 396px;
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Jost", Arial, sans-serif;
+    }
+
+    /* Ψ gigante recortado por arriba y por abajo, como en el banner original */
+    .psi {
+      position: absolute;
+      left: 40px;
+      top: -330px;
+      font-family: "EB Garamond", Georgia, serif;
+      font-weight: 500;
+      font-size: 1180px;
+      line-height: 1;
+      color: var(--psi);
+      user-select: none;
+    }
+
+    .content {
+      position: absolute;
+      right: 96px;
+      bottom: 64px;
+      text-align: right;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      font-size: 68px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    h1 em {
+      color: var(--accent);
+    }
+
+    .rule {
+      width: 260px;
+      height: 1px;
+      margin: 18px 0 14px auto;
+      background: var(--line);
+    }
+
+    .details {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+    }
+
+    .details span {
+      margin: 0 0.5em;
+      color: var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="psi" aria-hidden="true">&Psi;</div>
+
+  <div class="content">
+    <h1>María <em>Turmo Peña</em></h1>
+    <div class="rule"></div>
+    <p class="details">Psicóloga<span>·</span>mariaturmo02@gmail.com</p>
+  </div>
+</body>
+</html>

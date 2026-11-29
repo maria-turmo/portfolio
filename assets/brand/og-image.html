@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Imagen para compartir · María Turmo Peña</title>
+  <!-- Fuente de assets/img/og-image.jpg (1200 × 627): la vista previa que muestran LinkedIn,
+       WhatsApp, etc. al compartir la web. Se exporta con Chrome (ver README). -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap">
+  <style>
+    :root {
+      --surface: #F1EBE1;
+      --line: #D8CDBB;
+      --accent-soft: #8C7A62;
+      --accent: #75654F;
+      --text: #2E2A26;
+      --muted: #6B6258;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 1200px;
+      height: 627px;
+      overflow: hidden;
+    }
+
+    body {
+      position: relative;
+      background: var(--surface);
+      color: var(--text);
+      font-family: "Jost", Arial, sans-serif;
+    }
+
+    /* Filete interior, como un passe-partout */
+    .frame {
+      position: absolute;
+      inset: 26px;
+      border: 1px solid var(--line);
+    }
+
+    .text {
+      position: absolute;
+      left: 96px;
+      top: 0;
+      bottom: 0;
+      width: 600px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .psi {
+      width: 40px;
+      height: 40px;
+      margin-bottom: 34px;
+      color: var(--text);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 400;
+      font-size: 100px;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+    }
+
+    h1 span {
+      display: block;
+    }
+
+    h1 em {
+      display: block;
+      padding-left: 0.55em;
+      color: var(--accent);
+    }
+
+    .rule {
+      width: 420px;
+      height: 1px;
+      margin: 34px 0 22px;
+      background: var(--line);
+    }
+
+    .role {
+      margin: 0;
+      font-size: 26px;
+      color: var(--muted);
+    }
+
+    .url {
+      margin: 14px 0 0;
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .portrait-wrap {
+      position: absolute;
+      right: 118px;
+      top: 92px;
+      width: 330px;
+      height: 412px;
+    }
+
+    .portrait-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border: 1px solid var(--accent-soft);
+      border-radius: 999px 999px 0 0;
+      transform: translate(18px, 18px);
+    }
+
+    .portrait {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 999px 999px 0 0;
+      background: var(--line);
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      filter: sepia(0.08) contrast(1.03);
+    }
+
+    .portrait::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #EFE3D1;
+      mix-blend-mode: multiply;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame"></div>
+
+  <div class="text">
+    <svg class="psi" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M16 4.5v23M13 4.5h6M12 27.5h8"/>
+      <path d="M7 8v4.5a9 9 0 0 0 18 0V8M5.5 8h3M23.5 8h3"/>
+    </svg>
+    <h1><span>María</span><em>Turmo Peña</em></h1>
+    <div class="rule"></div>
+    <p class="role">Psicóloga</p>
+    <p class="url">maria-turmo.github.io/portfolio</p>
+  </div>
+
+  <div class="portrait-wrap">
+    <div class="portrait"><img src="../img/maria.jpg" alt=""></div>
+  </div>
+</body>
+</html>

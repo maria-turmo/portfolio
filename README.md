@@ -6,8 +6,9 @@ Web estática de una sola página (HTML, CSS y JavaScript sin dependencias). No 
 index.html              contenido de la página
 assets/css/styles.css   estilos (colores en las variables de :root)
 assets/js/main.js       animaciones, menú activo, cambio de tema, CV y año del pie
-assets/img/             foto y favicon
-assets/cv/              currículum en PDF
+assets/img/             foto, favicon e imagen para compartir (og-image.jpg)
+assets/cv/              currículum en PDF y su fuente HTML
+assets/brand/           fuentes de la imagen para compartir y banner de LinkedIn
 .nojekyll               evita que GitHub Pages procese el sitio con Jekyll
 ```
 
@@ -41,6 +42,21 @@ El PDF se genera desde **`assets/cv/cv.html`**, que usa los mismos colores y tip
 3. Guarda el archivo encima de `assets/cv/cv-maria-turmo-pena.pdf`.
 
 Está pensado para ocupar una sola página: si añades mucho contenido, comprueba que no se corte por abajo.
+
+## Imagen para compartir y banner de LinkedIn
+
+| Archivo | Tamaño | Uso | Fuente |
+|---|---|---|---|
+| `assets/img/og-image.jpg` | 1200 × 627 | Vista previa al compartir la web (LinkedIn «Destacado», WhatsApp…) | `assets/brand/og-image.html` |
+| `assets/brand/banner-linkedin.jpg` | 1584 × 396 | Imagen de fondo del perfil de LinkedIn | `assets/brand/banner-linkedin.html` |
+
+Para regenerarlas tras editar la fuente, haz una captura del HTML a su tamaño exacto, por ejemplo con Chrome:
+
+```
+chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,627 --screenshot=og.png assets/brand/og-image.html
+```
+
+LinkedIn guarda en caché la vista previa de los enlaces: tras publicar un cambio, pega la URL en [Post Inspector](https://www.linkedin.com/post-inspector/) para que la vuelva a leer.
 
 ## Tema claro / oscuro
 

@@ -990,6 +990,11 @@ button {
   font-variant-numeric: tabular-nums lining-nums;
 }
 
+/* Meses abreviados ("Sept."): el nombre completo va en title, sin el subrayado punteado */
+.entry-date abbr {
+  text-decoration: none;
+}
+
 /* Varios periodos en la misma entrada: uno por línea */
 .entry-period {
   display: block;
@@ -1061,6 +1066,7 @@ button {
   .entry-date {
     margin-bottom: 0;
     padding-top: 0.3rem; /* alinea con la línea base del título serif */
+    white-space: nowrap;
   }
 
   .entry-body {
